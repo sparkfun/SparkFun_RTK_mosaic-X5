@@ -1,0 +1,14 @@
+{
+  "Configurations": [
+    {
+      "Version": "1.1.1",
+      "URL": "https://raw.githubusercontent.com/sparkfun/SparkFun_RTK_mosaic-X5/main/Firmware/Binaries/bootloader_v1_1_1.bin",
+      "Address": "0x1000"
+    },
+    {
+      "Version": "1.1.1",
+      "URL": "https://raw.githubusercontent.com/sparkfun/SparkFun_RTK_mosaic-X5/main/Firmware/Binaries/RTK_mosaic-X5_Firmware_v1_1_1.bin",
+      "Address": "0x10000"
+    }
+  ]
+}
