@@ -31,7 +31,8 @@ jobs:
       - name: Create file ending and compiler flags based on branch
         run: |
           if [[ $BRANCH == 'main' ]]; then
-              echo "FILE_ENDING_UNDERSCORE=_v${{ env.FIRMWARE_VERSION }}" >> "$GITHUB_ENV"
+              VERSION_UNDERSCORES="${{ env.FIRMWARE_VERSION }}"
+              echo "FILE_ENDING_UNDERSCORE=_v${VERSION_UNDERSCORES//./_}" >> "$GITHUB_ENV"
           else
               echo "FILE_ENDING_UNDERSCORE=_RC-${{ steps.date.outputs.date }}" >> "$GITHUB_ENV"
           fi
@@ -48,6 +49,25 @@ jobs:
           docker cp rtk_mosaic-x5:/partition-table.bin ./RTK_mosaic-X5_Firmware/build/partition_table/partition-table.bin
           docker container rm rtk_mosaic-x5
 
+
+          # Create Binaries directory and copy files with versioned names if they have changed
+          mkdir -p ./Binaries
+          cp ./RTK_mosaic-X5_Firmware/build/RTK_mosaic-X5_Firmware.bin ./Binaries/${{ env.FILENAME_PREFIX }}${{ env.FILE_ENDING_UNDERSCORE }}.bin
+          if git diff --quiet -- RTK_mosaic-X5_Firmware/build/bootloader/bootloader.bin; then
+            echo "Bootloader is unchanged."
+          else
+            diff_status=$?
+            if [[ $diff_status -ne 1 ]]; then exit "$diff_status"; fi
+            cp ./RTK_mosaic-X5_Firmware/build/bootloader/bootloader.bin ./Binaries/bootloader${{ env.FILE_ENDING_UNDERSCORE }}.bin
+          fi
+          if git diff --quiet -- RTK_mosaic-X5_Firmware/build/partition_table/partition-table.bin; then
+            echo "Partition table is unchanged."
+          else
+            diff_status=$?
+            if [[ $diff_status -ne 1 ]]; then exit "$diff_status"; fi
+            cp ./RTK_mosaic-X5_Firmware/build/partition_table/partition-table.bin ./Binaries/partition-table${{ env.FILE_ENDING_UNDERSCORE }}.bin
+          fi
+
       - name: Commit and push bin files
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
@@ -55,7 +75,18 @@ jobs:
           git add ./Firmware/RTK_mosaic-X5_Firmware/build/RTK_mosaic-X5_Firmware.bin
           git add ./Firmware/RTK_mosaic-X5_Firmware/build/bootloader/bootloader.bin
           git add ./Firmware/RTK_mosaic-X5_Firmware/build/partition_table/partition-table.bin
-          git commit -m "Update bin files via Python"
+          git add ./Firmware/Binaries/${{ env.FILENAME_PREFIX }}${{ env.FILE_ENDING_UNDERSCORE }}.bin
+          if [[ -f ./Firmware/Binaries/bootloader${{ env.FILE_ENDING_UNDERSCORE }}.bin ]]; then
+            git add ./Firmware/Binaries/bootloader${{ env.FILE_ENDING_UNDERSCORE }}.bin
+          fi
+          if [[ -f ./Firmware/Binaries/partition-table${{ env.FILE_ENDING_UNDERSCORE }}.bin ]]; then
+            git add ./Firmware/Binaries/partition-table${{ env.FILE_ENDING_UNDERSCORE }}.bin
+          fi
+          if git diff --cached --quiet; then
+            echo "No binary changes to commit."
+            exit 0
+          fi
+          git commit -m "Update firmware Binaries"
           git push origin ${{ env.BRANCH }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
