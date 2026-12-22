@@ -15,4 +15,4 @@ for /f "delims=" %%A in ('powershell -Command "Get-CimInstance Win32_PnPEntity |
 
 set ESPTOOL="esptool.exe"
 
-call %ESPTOOL% --chip esp32 -p %COMPORT% -b 460800 erase_flash
+call %ESPTOOL% --chip esp32 -p %COMPORT% -b 460800 erase-flash
