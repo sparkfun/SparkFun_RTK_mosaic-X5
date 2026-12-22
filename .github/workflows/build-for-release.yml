@@ -40,6 +40,8 @@ jobs:
       - name: Run Dockerfile and copy files
         run: |
           cd ./Firmware
+          echo "BOOTLOADER_CHANGED=false" >> "$GITHUB_ENV"
+          echo "PARTITION_TABLE_CHANGED=false" >> "$GITHUB_ENV"
           docker build -t rtk_mosaic-x5_firmware --progress=plain --no-cache \
             --build-arg FIRMWARE_VERSION=${{ env.FIRMWARE_VERSION }} \
             .
@@ -59,6 +61,7 @@ jobs:
             diff_status=$?
             if [[ $diff_status -ne 1 ]]; then exit "$diff_status"; fi
             cp ./RTK_mosaic-X5_Firmware/build/bootloader/bootloader.bin ./Binaries/bootloader${{ env.FILE_ENDING_UNDERSCORE }}.bin
+            echo "BOOTLOADER_CHANGED=true" >> "$GITHUB_ENV"
           fi
           if git diff --quiet -- RTK_mosaic-X5_Firmware/build/partition_table/partition-table.bin; then
             echo "Partition table is unchanged."
@@ -66,7 +69,52 @@ jobs:
             diff_status=$?
             if [[ $diff_status -ne 1 ]]; then exit "$diff_status"; fi
             cp ./RTK_mosaic-X5_Firmware/build/partition_table/partition-table.bin ./Binaries/partition-table${{ env.FILE_ENDING_UNDERSCORE }}.bin
+            echo "PARTITION_TABLE_CHANGED=true" >> "$GITHUB_ENV"
           fi
+
+      - name: Update latest firmware manifest
+        if: github.ref_name == 'main'
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          manifest_path = Path("Latest-Firmware.json")
+          manifest = json.loads(manifest_path.read_text())
+          configurations = manifest["Configurations"]
+          version = os.environ["FIRMWARE_VERSION"]
+          base_url = (
+              "https://raw.githubusercontent.com/sparkfun/"
+              "SparkFun_RTK_mosaic-X5/main/Firmware/Binaries/"
+          )
+
+          def update_configuration(address, filename):
+              configuration = {
+                  "Version": version,
+                  "URL": base_url + filename,
+                  "Address": address,
+              }
+              for index, existing in enumerate(configurations):
+                  if existing["Address"] == address:
+                      configurations[index] = configuration
+                      return
+              configurations.append(configuration)
+
+          update_configuration(
+              "0x10000", f"RTK_mosaic-X5_Firmware_v{version.replace('.', '_')}.bin"
+          )
+          if os.environ["BOOTLOADER_CHANGED"] == "true":
+              update_configuration(
+                  "0x1000", f"bootloader_v{version.replace('.', '_')}.bin"
+              )
+          if os.environ["PARTITION_TABLE_CHANGED"] == "true":
+              update_configuration(
+                  "0x8000", f"partition-table_v{version.replace('.', '_')}.bin"
+              )
+
+          manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+          PY
 
       - name: Commit and push bin files
         run: |
@@ -81,6 +129,9 @@ jobs:
           fi
           if [[ -f ./Firmware/Binaries/partition-table${{ env.FILE_ENDING_UNDERSCORE }}.bin ]]; then
             git add ./Firmware/Binaries/partition-table${{ env.FILE_ENDING_UNDERSCORE }}.bin
+          fi
+          if [[ "${{ github.ref_name }}" == "main" ]]; then
+            git add ./Latest-Firmware.json
           fi
           if git diff --cached --quiet; then
             echo "No binary changes to commit."
