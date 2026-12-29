@@ -31,7 +31,8 @@ jobs:
       - name: Create file ending and compiler flags based on branch
         run: |
           if [[ $BRANCH == 'main' ]]; then
-              echo "FILE_ENDING_UNDERSCORE=_v${{ env.FIRMWARE_VERSION }}" >> "$GITHUB_ENV"
+              VERSION_UNDERSCORES="${{ env.FIRMWARE_VERSION }}"
+              echo "FILE_ENDING_UNDERSCORE=_v${VERSION_UNDERSCORES//./_}" >> "$GITHUB_ENV"
           else
               echo "FILE_ENDING_UNDERSCORE=_RC-${{ steps.date.outputs.date }}" >> "$GITHUB_ENV"
           fi
