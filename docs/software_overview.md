@@ -326,42 +326,66 @@ The firmware running on the ESP32 is based heavily on the firmware for the [Sept
 
 The most recent version of the firmware is v1.1.0, released on September 11th 2026. If you purchased your RTK mosaic-X5 before this date, you may enjoy the improvements in v1.1.0. Please see the [change_log](./change_log.md) or [releases](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/releases) for more details.
 
-To upgrade the ESP32 firmware, using a Windows PC:
+To upgrade the ESP32 firmware:
 
 * Download the complete RTK mosaic-X5 repo as a Zip file:
     * [https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/archive/refs/heads/main.zip](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/archive/refs/heads/main.zip)
 * Alternatively, download the latest or a previous release (*Source code zip*) from the [repo releases page](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/releases)
 * Unzip the Zip file (Extract All)
-* Open a *Command Prompt* and navigate into the *Firmware* sub-folder
-* Connect the RTK mosaic-X5 “CONFIG ESP32” port to your PC using a USB-C cable
-    * It should appear in Device Manager as a CH340 COM port
-* Run *ESP32_FLASH_ERASE.bat* to completely clear the ESP32 memory
-    * The .bat file should find the COM port number for you
+* Open a terminal and navigate into the extracted *Firmware* folder
+* Connect the RTK mosaic-X5 `CONFIG ESP32` port to your computer using a USB-C cable
+
+#### Windows
+
+The batch files use the included [esptool.exe](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/esptool.exe). They automatically look for a CH340 COM port; you can also pass the port explicitly.
+
+* To completely clear the ESP32 memory, run [ESP32_FLASH_ERASE.bat](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/ESP32_FLASH_ERASE.bat):
 
 ```
 ESP32_FLASH_ERASE.bat COM1
 ```
 
-* If you need to run `esptool` manually, use the following replacing COM1 with your COM port:
-
-```
-esptool.exe --chip esp32 -p COM1 -b 460800 erase_flash
-```
-
-* Then run *ESP32_FLASHER.bat* to upload the firmware
-	* The .bat file should find the COM port number for you
+* To upload the new firmware, run [ESP32_FLASHER.bat](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/ESP32_FLASHER.bat):
 
 ```
 ESP32_FLASHER.bat COM1
 ```
 
-* If you need to run `esptool` manually, use:
+Replace `COM1` with the port shown in Device Manager. The port argument is optional when the batch file can detect the CH340 port.
+
+To run [esptool.exe](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/esptool.exe) manually, replace `COM1` with your COM port:
 
 ```
-esptool.exe --chip esp32 -p COM1 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 4MB 0x1000 RTK_mosaic-X5_Firmware\build\bootloader\bootloader.bin 0x10000 RTK_mosaic-X5_Firmware\build\RTK_mosaic-X5_Firmware.bin 0x8000 RTK_mosaic-X5_Firmware\build\partition_table\partition-table.bin
+esptool.exe --chip esp32 -p COM1 -b 460800 erase-flash
+esptool.exe --chip esp32 -p COM1 -b 460800 --before=default-reset --after=hard-reset write-flash --flash-mode dio --flash-freq 40m --flash-size 4MB 0x1000 RTK_mosaic-X5_Firmware\build\bootloader\bootloader.bin 0x10000 RTK_mosaic-X5_Firmware\build\RTK_mosaic-X5_Firmware.bin 0x8000 RTK_mosaic-X5_Firmware\build\partition_table\partition-table.bin
 ```
 
-On Linux / MacOS, you can `pip install esptool` and then run the above commnds, replacing `esptool.exe` with `esptool`
+#### Linux/macOS
+The Linux scripts use the included [esptool](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/esptool) executable. If needed, make the tool and shell scripts executable first with `chmod +x ./esptool ./ESP32_FLASHER_ERASE.sh ./ESP32_FLASHER.sh`. Use the serial device for your board (for example, `/dev/ttyUSB0` on Linux; `/dev/cu.usbserial-*` or `/dev/cu.usbmodem*` for macOS):
+
+* To erase the ESP32 memory, run [ESP32_FLASHER_ERASE.sh](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/ESP32_FLASHER_ERASE.sh):
+
+```
+bash ./ESP32_FLASHER_ERASE.sh /dev/ttyUSB0
+```
+
+* Upload the firmware with [ESP32_FLASHER.sh](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/ESP32_FLASHER.sh):
+
+```
+bash ./ESP32_FLASHER.sh /dev/ttyUSB0
+```
+
+To erase or upload manually with the included [esptool](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/esptool), replace `/dev/ttyUSB0` with your board's serial device:
+
+```
+./esptool --chip esp32 --port /dev/ttyUSB0 --baud 460800 --before default-reset --after hard-reset erase-flash
+./esptool --chip esp32 --port /dev/ttyUSB0 --baud 460800 --before default-reset --after hard-reset write-flash -z --flash-mode dio --flash-freq 40m --flash-size 4MB 0x1000 RTK_mosaic-X5_Firmware/build/bootloader/bootloader.bin 0x8000 RTK_mosaic-X5_Firmware/build/partition_table/partition-table.bin 0x10000 RTK_mosaic-X5_Firmware/build/RTK_mosaic-X5_Firmware.bin
+```
+
+
+!!! tip
+	If the included [esptool](https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/esptool) is incompatible with macOS, install esptool with `python3 -m pip install esptool`. Once installed, run the commands above with the proper device port (i.e. `/dev/cu.usbserial-*` or `/dev/cu.usbmodem*`).
+
 
 ### ESP32 Firmware - Compiling from source
 
