@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/img/sfe-logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -169,7 +169,7 @@
     
       <link rel="stylesheet" href="../stylesheet/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -178,7 +178,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-7Y7EYCZVC1"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-7Y7EYCZVC1",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-7Y7EYCZVC1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-7Y7EYCZVC1"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-7Y7EYCZVC1",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-7Y7EYCZVC1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
   
@@ -1069,6 +1069,38 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="ESP32 Firmware - Update">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Windows<a class="headerlink" data-preview="" href="#windows" title="Permanent link"></a>
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linuxmacos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Linux/macOS<a class="headerlink" data-preview="" href="#linuxmacos" title="Permanent link"></a>
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1841,6 +1873,38 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="ESP32 Firmware - Update">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Windows<a class="headerlink" data-preview="" href="#windows" title="Permanent link"></a>
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linuxmacos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Linux/macOS<a class="headerlink" data-preview="" href="#linuxmacos" title="Permanent link"></a>
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2073,7 +2137,7 @@
 </details>
 <details class="info">
 <summary>Installation Instructions<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></summary>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="windows" name="__tabbed_2" type="radio" /><input id="linux" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="windows">Windows</label><label for="linux">Linux<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="windows_1" name="__tabbed_2" type="radio" /><input id="linux" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="windows_1">Windows</label><label for="linux">Linux<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p class="annotate">Users can install RxTools software suite by running the installation executable<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup>(1), located in the <code>RxTools\windows</code> directory of the downloaded <code>*.zip</code> file<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>. During the installation process, users will be notified if a previous version of RxTools is already installed then the previous version will be uninstalled. Next, users will need to provide an installation directory for the RxTools software suite. Users will then select which of the following applications<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> are installed:</p>
@@ -2173,7 +2237,7 @@
 </div>
 </details>
 <h3 id="usb-driver">USB Driver<a class="headerlink" data-preview="" href="#usb-driver" title="Permanent link"></a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="windows_1" name="__tabbed_3" type="radio" /><input id="linux_1" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="windows_1">Windows</label><label for="linux_1">Linux</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="windows_2" name="__tabbed_3" type="radio" /><input id="linux_1" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="windows_2">Windows</label><label for="linux_1">Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>If users haven't already installed the <a href="https://www.septentrio.com/en/products/gps-gnss-receiver-software/rxtools" target="_blank" rel="noopener">RxTools software suite</a> on their Windows PC, they will need to install the USB driver<sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup> necessary to recognize and interact with the mosaic-X5 module through the USB interface.</p>
@@ -2271,7 +2335,7 @@
 </details>
 <h3 id="terminal-emulator">Terminal Emulator<a class="headerlink" data-preview="" href="#terminal-emulator" title="Permanent link"></a></h3>
 <p>In order to configure the WiFi settings on the ESP32, users will need to install a <a href="https://learn.sparkfun.com/tutorials/terminal-basics" target="_blank" rel="noopener">serial terminal emulator</a> on their computer.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="windows_2" name="__tabbed_4" type="radio" /><input id="linux_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="windows_2">Windows</label><label for="linux_2">Linux</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="windows_3" name="__tabbed_4" type="radio" /><input id="linux_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="windows_3">Windows</label><label for="linux_2">Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>For Windows computers, we highly recommend <a href="https://teratermproject.github.io/index-en.html" target="_blank" rel="noopener">TeraTerm</a>.</p>
@@ -2407,7 +2471,7 @@
 <h3 id="esp32-firmware-update">ESP32 Firmware - Update<a class="headerlink" data-preview="" href="#esp32-firmware-update" title="Permanent link"></a></h3>
 <p>The firmware running on the ESP32 is based heavily on the firmware for the <a href="https://github.com/septentrio-gnss/mowi" target="_blank" rel="noopener">Septentrio mowi</a>. SparkFun added some bells and whistles, primarily to support the OLED display. The full firmware source code is available in the <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/tree/main/Firmware/RTK_mosaic-X5_Firmware" target="_blank" rel="noopener">GitHub repo</a>. It was developed and compiled with the Espressif ESP-IDF version 5.1.7.</p>
 <p>The most recent version of the firmware is v1.1.0, released on September 11th 2026. If you purchased your RTK mosaic-X5 before this date, you may enjoy the improvements in v1.1.0. Please see the <a data-preview="" href="../change_log/">change_log</a> or <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/releases" target="_blank" rel="noopener">releases</a> for more details.</p>
-<p>To upgrade the ESP32 firmware, using a Windows PC:</p>
+<p>To upgrade the ESP32 firmware:</p>
 <ul>
 <li>Download the complete RTK mosaic-X5 repo as a Zip file:<ul>
 <li><a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/archive/refs/heads/main.zip" target="_blank" rel="noopener">https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/archive/refs/heads/main.zip</a></li>
@@ -2415,37 +2479,46 @@
 </li>
 <li>Alternatively, download the latest or a previous release (<em>Source code zip</em>) from the <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/releases" target="_blank" rel="noopener">repo releases page</a></li>
 <li>Unzip the Zip file (Extract All)</li>
-<li>Open a <em>Command Prompt</em> and navigate into the <em>Firmware</em> sub-folder</li>
-<li>Connect the RTK mosaic-X5 “CONFIG ESP32” port to your PC using a USB-C cable<ul>
-<li>It should appear in Device Manager as a CH340 COM port</li>
+<li>Open a terminal and navigate into the extracted <em>Firmware</em> folder</li>
+<li>Connect the RTK mosaic-X5 <code>CONFIG ESP32</code> port to your computer using a USB-C cable</li>
 </ul>
-</li>
-<li>Run <em>ESP32_FLASH_ERASE.bat</em> to completely clear the ESP32 memory<ul>
-<li>The .bat file should find the COM port number for you</li>
-</ul>
-</li>
+<h4 id="windows">Windows<a class="headerlink" data-preview="" href="#windows" title="Permanent link"></a></h4>
+<p>The batch files use the included <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/esptool.exe" target="_blank" rel="noopener">esptool.exe</a>. They automatically look for a CH340 COM port; you can also pass the port explicitly.</p>
+<ul>
+<li>To completely clear the ESP32 memory, run <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/ESP32_FLASH_ERASE.bat" target="_blank" rel="noopener">ESP32_FLASH_ERASE.bat</a>:</li>
 </ul>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ESP32_FLASH_ERASE.bat COM1
 </span></code></pre></div>
 <ul>
-<li>If you need to run <code>esptool</code> manually, use the following replacing COM1 with your COM port:</li>
+<li>To upload the new firmware, run <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/ESP32_FLASHER.bat" target="_blank" rel="noopener">ESP32_FLASHER.bat</a>:</li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>esptool.exe --chip esp32 -p COM1 -b 460800 erase_flash
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ESP32_FLASHER.bat COM1
+</span></code></pre></div>
+<p>Replace <code>COM1</code> with the port shown in Device Manager. The port argument is optional when the batch file can detect the CH340 port.</p>
+<p>To run <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/esptool.exe" target="_blank" rel="noopener">esptool.exe</a> manually, replace <code>COM1</code> with your COM port:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>esptool.exe --chip esp32 -p COM1 -b 460800 erase-flash
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>esptool.exe --chip esp32 -p COM1 -b 460800 --before=default-reset --after=hard-reset write-flash --flash-mode dio --flash-freq 40m --flash-size 4MB 0x1000 RTK_mosaic-X5_Firmware\build\bootloader\bootloader.bin 0x10000 RTK_mosaic-X5_Firmware\build\RTK_mosaic-X5_Firmware.bin 0x8000 RTK_mosaic-X5_Firmware\build\partition_table\partition-table.bin
+</span></code></pre></div>
+<h4 id="linuxmacos">Linux/macOS<a class="headerlink" data-preview="" href="#linuxmacos" title="Permanent link"></a></h4>
+<p>The Linux scripts use the included <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/esptool" target="_blank" rel="noopener">esptool</a> executable. If needed, make the tool and shell scripts executable first with <code>chmod +x ./esptool ./ESP32_FLASHER_ERASE.sh ./ESP32_FLASHER.sh</code>. Use the serial device for your board (for example, <code>/dev/ttyUSB0</code> on Linux; <code>/dev/cu.usbserial-*</code> or <code>/dev/cu.usbmodem*</code> for macOS):</p>
+<ul>
+<li>To erase the ESP32 memory, run <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/ESP32_FLASHER_ERASE.sh" target="_blank" rel="noopener">ESP32_FLASHER_ERASE.sh</a>:</li>
+</ul>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>bash ./ESP32_FLASHER_ERASE.sh /dev/ttyUSB0
 </span></code></pre></div>
 <ul>
-<li>Then run <em>ESP32_FLASHER.bat</em> to upload the firmware<ul>
-<li>The .bat file should find the COM port number for you</li>
+<li>Upload the firmware with <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/ESP32_FLASHER.sh" target="_blank" rel="noopener">ESP32_FLASHER.sh</a>:</li>
 </ul>
-</li>
-</ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ESP32_FLASHER.bat COM1
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>bash ./ESP32_FLASHER.sh /dev/ttyUSB0
 </span></code></pre></div>
-<ul>
-<li>If you need to run <code>esptool</code> manually, use:</li>
-</ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>esptool.exe --chip esp32 -p COM1 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 4MB 0x1000 RTK_mosaic-X5_Firmware\build\bootloader\bootloader.bin 0x10000 RTK_mosaic-X5_Firmware\build\RTK_mosaic-X5_Firmware.bin 0x8000 RTK_mosaic-X5_Firmware\build\partition_table\partition-table.bin
+<p>To erase or upload manually with the included <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/esptool" target="_blank" rel="noopener">esptool</a>, replace <code>/dev/ttyUSB0</code> with your board's serial device:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>./esptool --chip esp32 --port /dev/ttyUSB0 --baud 460800 --before default-reset --after hard-reset erase-flash
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>./esptool --chip esp32 --port /dev/ttyUSB0 --baud 460800 --before default-reset --after hard-reset write-flash -z --flash-mode dio --flash-freq 40m --flash-size 4MB 0x1000 RTK_mosaic-X5_Firmware/build/bootloader/bootloader.bin 0x8000 RTK_mosaic-X5_Firmware/build/partition_table/partition-table.bin 0x10000 RTK_mosaic-X5_Firmware/build/RTK_mosaic-X5_Firmware.bin
 </span></code></pre></div>
-<p>On Linux / MacOS, you can <code>pip install esptool</code> and then run the above commnds, replacing <code>esptool.exe</code> with <code>esptool</code></p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If the included <a href="https://github.com/sparkfun/SparkFun_RTK_mosaic-X5/blob/main/Firmware/esptool" target="_blank" rel="noopener">esptool</a> is incompatible with macOS, install esptool with <code>python3 -m pip install esptool</code>. Once installed, run the commands above with the proper device port (i.e. <code>/dev/cu.usbserial-*</code> or <code>/dev/cu.usbmodem*</code>).</p>
+</div>
 <h3 id="esp32-firmware-compiling-from-source">ESP32 Firmware - Compiling from source<a class="headerlink" data-preview="" href="#esp32-firmware-compiling-from-source" title="Permanent link"></a></h3>
 <p>This is information about how to compile the RTK mosaic-X5 firmware from source. This is for advanced users who would like to modify the functionality of this RTK product.</p>
 <ul>
@@ -2502,24 +2575,24 @@
 <li>Open a Command Prompt and <code>cd</code> into the SparkFun_RTK_mosaic-X5 folder</li>
 <li>Check you are in the right place. Type <code>dir</code> and hit enter. You should see the following files and folders:</li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>    .gitattributes
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    .gitignore
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    CONTRIBUTING.md
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    ISSUE_TEMPLATE.md
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    LICENSE.md
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    mkdocs.yml
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    README.md
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>    .gitattributes
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    .gitignore
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    CONTRIBUTING.md
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    ISSUE_TEMPLATE.md
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    LICENSE.md
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    mkdocs.yml
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    README.md
 </span></code></pre></div>
 <ul>
 <li><code>cd Firmware</code> and then <code>dir</code> again. You should see:</li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>    RTK_mosaic-X5_Firmware
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    compile_run_terminal.bat
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    compile_with_docker.bat
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    Dockerfile
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    ESP32_FLASH_ERASE.bat
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    ESP32_FLASHER.bat
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    esptool.exe
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>    RTK_mosaic-X5_Firmware
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    compile_run_terminal.bat
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    compile_with_docker.bat
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    Dockerfile
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    ESP32_FLASH_ERASE.bat
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    ESP32_FLASHER.bat
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    esptool.exe
 </span></code></pre></div>
 <ul>
 <li>
@@ -2595,7 +2668,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="September 11, 2026 11:38:03 UTC"><span class="timeago" datetime="2026-09-11T11:38:03+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="September 11, 2026 11:38:03 UTC">2026-09-11</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 22, 2026 23:16:08 UTC"><span class="timeago" datetime="2026-12-22T23:16:08+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 22, 2026 23:16:08 UTC">2026-12-22</span>
   </span>
 
     
@@ -2623,14 +2696,14 @@
     
     <nav>
       
-        <a href="https://github.com/PaulZC" class="md-author" title="@PaulZC" target="_blank" rel="noopener">
-          
-          <img src="../assets/external/avatars.githubusercontent.com/u/5690545.fe356448.jpg" alt="PaulZC">
-        </a>
-      
         <a href="https://github.com/santaimpersonator" class="md-author" title="@santaimpersonator" target="_blank" rel="noopener">
           
           <img src="../assets/external/avatars.githubusercontent.com/u/36016723.fe356448.png" alt="santaimpersonator">
+        </a>
+      
+        <a href="https://github.com/PaulZC" class="md-author" title="@PaulZC" target="_blank" rel="noopener">
+          
+          <img src="../assets/external/avatars.githubusercontent.com/u/5690545.fe356448.jpg" alt="PaulZC">
         </a>
       
       
@@ -2981,7 +3054,7 @@
           </form>
         </aside>
       </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
     
       
@@ -2989,7 +3062,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.select", "content.code.annotate", "content.action.edit", "content.tooltips", "navigation.footer", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.path", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../js/timeago.min.js"></script>
       
